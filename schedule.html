@@ -485,7 +485,7 @@ function renderMatches(){
        +(m.date?' <span style="font-size:'+(big?'12':'10')+'px;color:#222;font-weight:600"> '+new Date(m.date+'T00:00:00').toLocaleDateString('el-GR',{day:'2-digit',month:'2-digit',year:'numeric'})+'</span>':'')
        +(m.time?' <span style="font-size:'+(big?'14':'11')+'px;font-weight:800;color:#1a3a6a"> '+m.time+'</span>':'')
        +'</div>'
-      +'<div class="match-title'+(m.type==='ΕΣΚΑΝΑ'?' eskanа-title':'')+'"><span style="color:#0000ff;font-weight:800">'+m.category+'</span> <span class="'+tagCls+'" style="font-size:10px;padding:2px 6px">'+m.type+'</span></div>'
+      +'<div class="match-title'+(m.type==='ΕΣΚΑΝΑ'?' eskanа-title':'')+'\" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px"><span style="color:#0000ff;font-weight:800">'+m.category+'</span><span class="'+tagCls+'" style="font-size:10px;padding:2px 6px;flex-shrink:0">'+m.type+'</span></div>'
       +(m.opponent?'<div class="match-info">vs '+m.opponent+'</div>':'')
       +(m.location==='home'&&m.venueType?'<div class="match-info">'+m.venueType+'</div>':'')
       +(m.location==='away'&&m.venue?'<div class="match-info">'+m.venue+'</div>':'')
@@ -529,7 +529,7 @@ function renderMatches(){
           +(m.time?' <span style="font-size:12px;font-weight:800;color:#6c3483"> '+m.time+'</span>':'')
           +(m.location!=='away'?' <span style="font-size:12px;font-weight:800;background:#1565c0;color:#fff;padding:2px 10px;border-radius:5px;margin-left:6px;letter-spacing:0.3px">Εντός</span>':' <span style="font-size:12px;font-weight:800;background:#b71c1c;color:#fff;padding:2px 10px;border-radius:5px;margin-left:6px;letter-spacing:0.3px">Εκτός</span>')
           +'</div>'
-          +'<div class="match-title"><span style="color:#111;font-weight:800;font-size:15px">'+(m.category||'')+'</span> <span class="'+tagCls2+'" style="font-size:10px;padding:2px 6px">'+m.type+'</span>'
+          +'<div class="match-title" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px"><span style="color:#111;font-weight:800;font-size:15px">'+(m.category||'')+'</span><span class="'+tagCls2+'" style="font-size:10px;padding:2px 6px;flex-shrink:0">'+m.type+'</span>'
           +'</div>'
           +(m.opponent?'<div class="match-info">vs '+m.opponent+'</div>':'')
           +(m.location==='home'&&m.venueType?'<div class="match-info">'+m.venueType+'</div>':'')
@@ -688,7 +688,7 @@ async function loadArchive(){
         +(m.time?' <span style="font-size:14px;font-weight:700;color:#1a3a6a"> '+m.time+'</span>':'')
         +statusBadge
         +'</div>'
-        +'<div class="match-title">'+m.category+' <span class="'+tagCls+'" style="font-size:12px">'+m.type+'</span></div>'
+        +'<div class="match-title" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px">'+m.category+'<span class="'+tagCls+'" style="font-size:12px;flex-shrink:0">'+m.type+'</span></div>'
         +(m.opponent?'<div class="match-info">vs '+m.opponent+'</div>':'')
         +(m.location==='home'&&m.venueType?'<div class="match-info">'+m.venueType+'</div>':'')
         +(m.location==='away'&&m.venue?'<div class="match-info">'+m.venue+'</div>':'')
