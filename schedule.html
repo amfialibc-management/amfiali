@@ -459,8 +459,7 @@ function renderMatches(){
     if(di!==0)return di;
     return (a.time||'').localeCompare(b.time||'');
   });
-  if(!filtered.length){el.innerHTML='<p class="empty" style="grid-column:1/-1">Δεν υπάρχουν αγώνες.</p>';return;}
-  el.innerHTML=filtered.map(function(m){
+  el.innerHTML=!filtered.length?'<p class="empty" style="grid-column:1/-1">Δεν υπάρχουν αγώνες.</p>':filtered.map(function(m){
     var tagCls=m.type==='ΕΣΚΑΝΑ'?'tag-eskanа':(m.type==='ΦΕΑ'||m.type==='ΦΕΑ (Γιατρός)')?'tag-fea':'tag-filiko';
     var isCancelled=m.status==='cancelled';
     var isPending=m.status==='pending';
